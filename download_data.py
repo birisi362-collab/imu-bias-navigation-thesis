@@ -1,4 +1,4 @@
-"""Download Medium/Deep-Urban-1 IMU CSV and reference TXT (not the ROS bag)."""
+"""Download UrbanNav IMU CSV and reference TXT (not the ROS bag)."""
 
 import argparse
 from datetime import datetime, timezone
@@ -18,6 +18,14 @@ SOURCE_GROUPS = {
     "deep": {
         "xsense_imu_deep_urban1.csv": "https://www.dropbox.com/s/pet3up4vka61jop/xsense_imu_deep_urban1.csv?dl=1",
         "UrbanNav_whampoa_raw.txt": "https://www.dropbox.com/s/ej2mkue2w3r36s2/UrbanNav_whampoa_raw.txt?dl=1",
+    },
+    "harsh": {
+        "xsense_imu_harsh_1.csv": "https://www.dropbox.com/s/krga65ny72otgxi/xsense_imu_harsh_1.csv?dl=1",
+        "UrbanNav_mongkok_GT_part_raw.txt": "https://www.dropbox.com/s/zqmxgf59bp7en6c/UrbanNav_mongkok_GT_part_raw.txt?dl=1",
+    },
+    "tunnel": {
+        "xsense_imu_tunnel_1.csv": "https://www.dropbox.com/s/1aql7o1w4sf7j6o/xsense_imu_tunnel_1.csv?dl=1",
+        "UrbanNav_tunnel_GT_raw.txt": "https://www.dropbox.com/s/fqsviiei3r5tu6r/UrbanNav_tunnel_GT_raw.txt?dl=1",
     },
 }
 
@@ -45,8 +53,8 @@ def download(url, destination: Path, force=False):
                     if size == 0 and (b"<html" in chunk[:512].lower() or b"<!doctype html" in chunk[:512].lower()):
                         raise ValueError("İndirilen içerik veri dosyası değil.")
                     size += len(chunk)
-                    if size > 256 * 1024 * 1024:
-                        raise ValueError("Bu indirme için 256 MiB boyut sınırı aşıldı.")
+                    if size > 600 * 1024 * 1024:
+                        raise ValueError("Bu indirme için 600 MiB boyut sınırı aşıldı.")
                     handle.write(chunk)
                     digest.update(chunk)
             if size == 0 or (expected and size != int(expected)):

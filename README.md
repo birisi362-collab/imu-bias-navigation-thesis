@@ -3,9 +3,10 @@
 Kara araçlarında öğrenme tabanlı IMU bias modelleme ve GNSS/INS navigasyonu için
 adım adım geliştirilen tez uygulaması.
 
-**Mevcut sürüm: Aşama 01 + Aşama 02'nin ilk quaternion yönelim deneyi.**
-Veri kontrolü ve ham jiroskopla quaternion entegrasyonu var. Henüz bias öğrenen
-ağ, tam INS mekanizasyonu, ESKF veya GNSS kesintisi değerlendirmesi yok.
+**UrbanNav öğrenme deneyi.** Altı eksenli Xsens ölçümleriyle quaternion yönelim
+ve ENU hız ilerletimi, jiroskop ve ivmeölçer için iki aşamalı PyTorch eğitimi,
+referanssız tahmin ve 10/30/60 saniyelik açık çevrim karşılaştırması hazır.
+[Eğitim, çalıştırma komutları ve ilk sonuçlar](docs/URBANNAV_LEARNING.md).
 
 ## İlk çalıştırma — Windows / VS Code
 

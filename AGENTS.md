@@ -2,7 +2,11 @@
 
 - This is Berkay's GTÜ master's thesis workspace for ground-vehicle IMU bias
   modelling, with GNSS-assisted online adaptation as a research goal.
-- Current milestone: data inspection plus an initial raw-gyro quaternion diagnostic.
+- Current learning milestone: train_urbannav.py and docs/URBANNAV_LEARNING.md
+  implement fixed-local ENU attitude/velocity propagation and two-stage IMU learning.
+  Deep/Harsh train, Medium validation, Tunnel reserved. Train-only preprocessing.
+  Keep the causal feature window disjoint from the propagated interval.
+- Earlier milestones: data inspection plus an initial raw-gyro quaternion diagnostic.
   A disjoint fixed-initial-offset comparison is also available.
   Fixed-latitude Earth-rate ablation: compare_earth_rate.py, docs/EARTH_RATE.md.
   Transport rate is still omitted; never call this full moving-ENU mechanization. Read README.md,
